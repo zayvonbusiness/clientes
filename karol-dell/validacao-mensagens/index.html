@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mensagens do grupo de streamers</title>
+<meta name="claude:search" content="Página de validação com 10 mensagens para um grupo de WhatsApp de streamers iniciantes. Cada item mostra a ilustração, o texto como vai aparecer no WhatsApp e um campo para aprovar ou pedir ajuste com observação; no fim, as observações seguem pelo WhatsApp. Visual escuro em roxo e dourado, parecido com uma prévia de postagens.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: uma coluna estreita, como um feed de celular; imagem em cima, balão de WhatsApp embaixo. */
+  --bg: #120d1f;
+  --surface: #1c1530;
+  --bubble: #1f2c34;
+  --ink: #efe9f7;
+  --muted: #a99cc4;
+  --gold: #e3b55f;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 40px 16px 64px;
+  display: grid;
+  gap: 48px;
+}
+header { display: grid; gap: 12px; }
+header .eyebrow {
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+header p { margin: 0; color: var(--muted); }
+header ul { margin: 0; padding-left: 20px; color: var(--muted); display: grid; gap: 4px; }
+.post { display: grid; gap: 14px; }
+.post-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-top: 1px solid #2e2546;
+  padding-top: 20px;
+}
+.num {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.aula { color: var(--muted); font-size: 14px; }
+.post img {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+  background: var(--surface);
+}
+.bubble {
+  background: var(--bubble);
+  border-radius: 4px 14px 14px 14px;
+  padding: 12px 14px 10px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bubble strong { font-weight: 700; }
+.actions { display: flex; gap: 10px; align-items: center; }
+button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--bg);
+  background: var(--gold);
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.copied { color: var(--muted); font-size: 13px; }
+footer { color: var(--muted); font-size: 14px; }
+.feedback {
+  background: var(--surface);
+  border: 1px solid #2e2546;
+  border-radius: 14px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+.feedback legend, .feedback .label { font-size: 14px; font-weight: 700; color: var(--gold); }
+.feedback fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.choice { position: relative; }
+.choice input { position: absolute; opacity: 0; }
+.choice span {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #3d3260;
+  color: var(--ink);
+  font-size: 14px;
+  cursor: pointer;
+}
+.choice input:checked + span.ok { background: #2f6b4a; border-color: #2f6b4a; }
+.choice input:checked + span.ajuste { background: #8a5a14; border-color: #8a5a14; }
+.choice input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+textarea {
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid #3d3260;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.send {
+  background: var(--surface);
+  border: 1px solid var(--gold);
+  border-radius: 16px;
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+}
+.send h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin: 0; }
+.send p { margin: 0; color: var(--muted); }
+.send .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.send a.btn {
+  font-size: 15px; font-weight: 700; color: var(--bg); background: var(--gold);
+  border-radius: 999px; padding: 10px 18px; text-decoration: none;
+}
+button.ghost { background: transparent; color: var(--ink); border: 1px solid #3d3260; }
+.status { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <span class="eyebrow">Grupo de streamers iniciantes</span>
+    <h1>10 mensagens para validar</h1>
+    <p>Cada mensagem vai com a imagem dela. Embaixo da imagem está o texto do jeito que vai aparecer no WhatsApp.</p>
+    <ul>
+      <li>Todos os textos saíram das aulas do Profissão Streamer.</li>
+      <li>As imagens não têm texto, só ilustram a ideia.</li>
+      <li>Embaixo de cada uma, marque se aprova ou se quer ajuste, e escreva o que quiser mudar.</li>
+      <li>No final da página, toque em <strong>Enviar minhas observações</strong> para mandar tudo pelo WhatsApp.</li>
+    </ul>
+  </header>
+  <div id="posts" style="display:grid;gap:48px"></div>
+  <section class="send" aria-labelledby="send-title">
+    <h2 id="send-title">Enviar minhas observações</h2>
+    <p id="resumo">Você ainda não marcou nenhuma mensagem.</p>
+    <div class="row">
+      <a class="btn" id="enviar" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <button type="button" class="ghost" id="copiar-tudo">Copiar observações</button>
+      <span class="status" id="status-tudo" aria-live="polite"></span>
+    </div>
+    <p>O que você escreve fica salvo neste celular, então pode fechar e voltar depois.</p>
+  </section>
+  <footer>Karol Dell · Mestra das Streamers</footer>
+</main>
+<script>
+const posts = [
+  { aula: "Aula 21 · Lei da Atração para atrair apoiadores", text: `*Antes de seguir pessoas, faz isso 🌟*
+
+Tem um exercício que eu fazia antes de toda live e que pouca streamer conhece.
+
+Pega um papel e escreve como são os apoiadores ideais pra você. Como te tratam, que presentes mandam, como é a conversa na sua live. Seja detalhista.
+
+No final, fecha os olhos e agradece como se eles já estivessem ali.
+
+Parece simples, mas muda a energia com que você abre a live. Você para de seguir gente no desespero e começa a seguir com leveza. E é aí que as coisas se movimentam.
+
+✅ *Exercício:* faz isso hoje, antes da próxima live, e me conta aqui como foi.` },
+  { aula: "Aula 43 · Como lidar com as derrotas em batalhas", text: `*Perdeu batalha hoje? ⚡*
+
+Normal. Eu perco até hoje.
+
+Batalha não mede quem você é. Mede o quanto você está aprendendo: paciência, resiliência, o que dá pra melhorar.
+
+E tem um detalhe que pouca gente percebe: quando a outra streamer ganha e você consegue ficar feliz por ela *de verdade*, você está dizendo pro universo que aquilo também é pra você.
+
+_"Se ela está ganhando, é porque tem pra mim também."_
+
+Leva com leveza. Quem brinca na batalha acaba gostando dela.` },
+  { aula: "Aula 73 · Como lidar com a comparação", text: `*Por que ela e não eu? 🧠*
+
+Essa pergunta já fez muita streamer boa desistir.
+
+Comparar o seu jardim com o da outra é injusto com você. Ela teve outro terreno, outro processo, outras crenças. Você não sabe o que ela plantou até chegar ali.
+
+Compara você com você mesma. Abriu uma live a mais essa semana? Ficou uma hora a mais? Isso é o *seu* jardim crescendo.
+
+✅ *Exercício:* hoje, depois da live, anota uma coisa que você fez melhor do que na semana passada.` },
+  { aula: "Aula 70 · Mentalidade abundante x escassa", text: `*Qual mente está abrindo a sua live? 🌟*
+
+A mente escassa pensa assim:
+1. _"Fulana vai pegar meu apoiador."_
+2. _"Isso aqui vai acabar."_
+3. _"Comigo não acontece."_
+
+A mente abundante sabe que o universo é infinito. Apoiador troca de live, presente troca de mão, e tem pra todo mundo.
+
+Quanto mais você olha pra falta, mais falta você enxerga. Quanto mais você reconhece o que já chegou, mais as coisas vêm num fluxo natural.` },
+  { aula: "Aula 71 · O poder da gratidão", text: `*Gratidão não é palavra de legenda 🙏*
+
+Não é aquele _"gratidão"_ jogado no fim do post. É reconhecer o detalhe: a pessoa que entrou na sua live, o primeiro presente, a chance de estar aprendendo isso.
+
+Gratidão sobe a sua vibração. E vibração alta acelera o que você está pedindo.
+
+E tem um segundo passo: agradecer também pelo que ainda não chegou, como se já fosse seu.
+
+✅ *Exercício:* escreve uma lista de tudo que você é grata nas suas lives até hoje. Escreve mesmo, no papel. O cérebro trabalha melhor quando enxerga.` },
+  { aula: "Aula 68 · Motivação e disciplina", text: `*Ninguém te encontra se você não está ao vivo ⚡*
+
+Lei da atração não é só pensar. É *pensamento, sentimento e ação*.
+
+Você pode mentalizar apoiador o dia inteiro. Se a live não abre, ele não tem onde chegar.
+
+E motivação não é estar alegre. Tem dia que você abre a live cansada, e tudo bem. O que importa é o motivo que te faz abrir. Repetindo, isso vira disciplina. Disciplina vira hábito.
+
+Qual é o seu motivo?` },
+  { aula: "Aula 69 · Crenças", text: `*Crença é o filtro da sua live 🧠*
+
+Crença é tudo aquilo que você acredita como verdade. E ela muda o jeito que você se comporta na frente da câmera, sem você perceber.
+
+Se lá no fundo você acredita que _"isso não é pra mim"_, você abre a live se escondendo.
+
+A boa notícia: crença se forma por repetição. Do mesmo jeito que ela foi construída, dá pra construir uma nova.
+
+O primeiro passo é perceber qual frase se repete na sua cabeça quando a live está vazia.` },
+  { aula: "Aula 13 · Por que os apoiadores gastam no aplicativo", text: `*5 pessoas ou 200? 🌟*
+
+Muita streamer desanima porque a live tem pouca gente.
+
+Mas você não ganha pela quantidade de pessoas. Pode ter 200 olhando e ninguém presentear. Pode ter 5 e uma delas ser a pessoa certa.
+
+Quem assiste live está acostumado a trocar de canal. Passa um, passa outro. Uma hora para quem se conecta com você.
+
+O seu trabalho é estar ali, inteira, quando ela chegar.` },
+  { aula: "Aulas 66 e 73 · Organização e parabenizar o processo", text: `*Comemora a live, não só os diamantes 🌟*
+
+Quando você só comemora resultado, o seu cérebro vicia nisso. Dia fraco vira frustração, e frustração vira desistência.
+
+Por isso eu ensino a parabenizar o processo:
+1. Abri mais um dia de live.
+2. Fiz as horas que combinei comigo.
+3. Estudei, apliquei e voltei.
+
+Isso é disciplina. Os diamantes vêm como resultado de quem você está se tornando.
+
+✅ *Exercício:* na próxima live, antes de olhar quanto fez, se parabeniza por ter aberto.` },
+  { aula: "Aulas 71 e 72 · Ser antes de ter", text: `*Todo mundo quer o leão ⚡*
+
+Quer diamante, quer apoiador, quer presente grande.
+
+Mas a lei da atração tem uma ordem: *ser* antes de *ter*. Primeiro você entrega, depois recebe.
+
+Entrega presença, entrega energia, entrega a sua melhor live mesmo quando tem pouca gente olhando. É assim que você entra na mesma frequência do que deseja.` }
+];
+
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+// Mostra a formatação do WhatsApp: *negrito* e _itálico_.
+function whats(s) {
+  return esc(s)
+    .replace(/\*([^*\n]+)\*/g, "<strong>$1</strong>")
+    .replace(/(^|[\s"(])_([^_\n]+)_/g, "$1<em>$2</em>");
+}
+
+const box = document.getElementById("posts");
+posts.forEach((p, i) => {
+  const n = String(i + 1).padStart(2, "0");
+  const el = document.createElement("article");
+  el.className = "post";
+  el.id = "mensagem-" + (i + 1);
+  el.innerHTML = `
+    <div class="post-head"><span class="num">${n}</span><span class="aula">${esc(p.aula)}</span></div>
+    <img src="img/${n}.jpg" alt="Ilustração da mensagem ${i + 1}" loading="${i < 2 ? "eager" : "lazy"}">
+    <div class="bubble">${whats(p.text)}</div>
+    <div class="actions"><button type="button" id="copiar-${i + 1}">Copiar texto</button><span class="copied" aria-live="polite"></span></div>
+    <div class="feedback">
+      <fieldset>
+        <legend class="label" style="width:100%;margin-bottom:6px">Sua avaliação da mensagem ${i + 1}</legend>
+        <label class="choice"><input type="radio" name="av-${i + 1}" id="aprovada-${i + 1}" value="Aprovada"><span class="ok">Aprovada</span></label>
+        <label class="choice"><input type="radio" name="av-${i + 1}" id="ajuste-${i + 1}" value="Quero ajuste"><span class="ajuste">Quero ajuste</span></label>
+      </fieldset>
+      <label class="label" for="obs-${i + 1}">Observação (texto, imagem, o que quiser e o que não quiser)</label>
+      <textarea id="obs-${i + 1}" placeholder="Ex.: troca o título, não gostei da imagem, tira o exercício..."></textarea>
+    </div>`;
+  box.appendChild(el);
+  const btn = el.querySelector("button");
+  const msg = el.querySelector(".copied");
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(p.text);
+      msg.textContent = "Copiado.";
+    } catch (e) {
+      msg.textContent = "Não deu para copiar aqui. Selecione o texto e copie à mão.";
+    }
+  });
+});
+
+// Avaliações: ficam salvas neste aparelho e viram uma mensagem para o WhatsApp.
+const KEY = "karol-validacao-lote2";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
+
+function titulo(i) { return posts[i].text.split("\n")[0].replace(/\*/g, "").trim(); }
+
+function coletar() {
+  const out = [];
+  posts.forEach((p, i) => {
+    const n = i + 1;
+    const av = document.querySelector(`input[name="av-${n}"]:checked`);
+    const obs = document.getElementById("obs-" + n).value.trim();
+    saved[n] = { av: av ? av.value : "", obs };
+    if (av || obs) out.push({ n, av: av ? av.value : "Sem marcação", obs });
+  });
+  try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+  return out;
+}
+
+function montarTexto(itens) {
+  const linhas = ["Observações das 10 mensagens do grupo de streamers:", ""];
+  itens.forEach(it => {
+    linhas.push(`${it.n}. ${titulo(it.n - 1)}: ${it.av}`);
+    if (it.obs) linhas.push(`   ${it.obs}`);
+  });
+  const faltam = posts.length - itens.length;
+  if (faltam > 0) { linhas.push(""); linhas.push(`(${faltam} sem avaliação)`); }
+  return linhas.join("\n");
+}
+
+function atualizar() {
+  const itens = coletar();
+  const ok = itens.filter(x => x.av === "Aprovada").length;
+  const aj = itens.filter(x => x.av === "Quero ajuste").length;
+  document.getElementById("resumo").textContent = itens.length
+    ? `${ok} aprovada(s), ${aj} com ajuste, ${posts.length - itens.length} sem avaliação.`
+    : "Você ainda não marcou nenhuma mensagem.";
+  document.getElementById("enviar").href = "https://wa.me/?text=" + encodeURIComponent(montarTexto(itens));
+}
+
+posts.forEach((p, i) => {
+  const n = i + 1;
+  const s = saved[n] || {};
+  if (s.av) {
+    const r = document.querySelector(`input[name="av-${n}"][value="${s.av}"]`);
+    if (r) r.checked = true;
+  }
+  const ta = document.getElementById("obs-" + n);
+  if (s.obs) ta.value = s.obs;
+  ta.addEventListener("input", atualizar);
+  document.querySelectorAll(`input[name="av-${n}"]`).forEach(r => r.addEventListener("change", atualizar));
+});
+
+document.getElementById("copiar-tudo").addEventListener("click", async () => {
+  const st = document.getElementById("status-tudo");
+  try {
+    await navigator.clipboard.writeText(montarTexto(coletar()));
+    st.textContent = "Copiado. Agora é só colar no WhatsApp.";
+  } catch (e) {
+    st.textContent = "Não deu para copiar aqui. Use o botão do WhatsApp.";
+  }
+});
+atualizar();
+</script>
+</body>
+</html>
