@@ -169,7 +169,7 @@ button.ghost { background: transparent; color: var(--ink); border: 1px solid #3d
     <h1>10 mensagens para validar</h1>
     <p>Cada mensagem vai com a imagem dela. Embaixo da imagem está o texto do jeito que vai aparecer no WhatsApp.</p>
     <ul>
-      <li><strong>Nova versão:</strong> mais prática, com foco no como começar, como você pediu. A lei da atração ficou só um toque.</li>
+      <li><strong>Atualizada com as suas observações:</strong> o convite do Profissão Streamer entrou nas mensagens 1, 4, 6, 8 e 10, e as imagens 2, 5, 6, 7, 8 e 10 foram trocadas.</li>
       <li>Todos os textos saíram das aulas do Profissão Streamer.</li>
       <li>As imagens não têm texto, só ilustram a ideia.</li>
       <li>Embaixo de cada uma, marque se aprova ou se quer ajuste, e escreva o que quiser mudar.</li>
@@ -313,6 +313,22 @@ E vai até o fim do mês, independente do que entrou. Se parabeniza pelo process
 6. Ganhou presente de uma amiga? Não fala _"não precisava"_. Agradece.` }
 ];
 
+const CTA = `💎 Quer ter o passo a passo completo e aprender a viver de lives?
+
+Fui streamer por 7 anos, faturei mais de R$ 500 mil com lives no TikTok e já ensinei mais de 600 alunas.
+
+Reuni toda essa experiência no Profissão Streamer, o treinamento oficial da Mestra das Streamers.
+
+Nele, você vai aprender o passo a passo para começar do zero, monetizar suas lives e se tornar uma streamer profissional.
+
+✅ Acesso imediato e vitalício
+✅ 7 dias de garantia
+✅ Mesmo que você nunca tenha feito uma live
+
+👇 Garanta seu acesso e comece hoje mesmo!
+https://karoldell.com.br/profissao-streamer/`;
+[1, 4, 6, 8, 10].forEach(n => posts[n - 1].text += "\n\n" + CTA);
+
 function esc(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
@@ -331,7 +347,7 @@ posts.forEach((p, i) => {
   el.id = "mensagem-" + (i + 1);
   el.innerHTML = `
     <div class="post-head"><span class="num">${n}</span><span class="aula">${esc(p.aula)}</span></div>
-    <img src="img/${n}.jpg" alt="Ilustração da mensagem ${i + 1}" loading="${i < 2 ? "eager" : "lazy"}">
+    <img src="img/${n}.jpg?v=2" alt="Ilustração da mensagem ${i + 1}" loading="${i < 2 ? "eager" : "lazy"}">
     <div class="bubble">${whats(p.text)}</div>
     <div class="actions"><button type="button" id="copiar-${i + 1}">Copiar texto</button><span class="copied" aria-live="polite"></span></div>
     <div class="feedback">
@@ -357,7 +373,7 @@ posts.forEach((p, i) => {
 });
 
 // Avaliações: ficam salvas neste aparelho e viram uma mensagem para o WhatsApp.
-const KEY = "karol-validacao-lote3";
+const KEY = "karol-validacao-lote3-v2";
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
 
